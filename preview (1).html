@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISS Orbit Visualizer | Ananya Bharat Chougule</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: white;
+      background:
+        radial-gradient(circle at top, #172554, #050816 60%, #020617);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      text-align: center;
+    }
+
+    .tag {
+      color: #60a5fa;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #ffffff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 16px;
+      margin-bottom: 35px;
+      line-height: 1.6;
+    }
+
+    .orbit-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 0 40px rgba(59, 130, 246, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .orbit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .orbit-header h2 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .live-badge {
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 7px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    #av-orbit {
+      width: 100%;
+      min-height: 400px;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .footer {
+      margin-top: 25px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .footer span {
+      color: #93c5fd;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 15px;
+      }
+
+      .orbit-card {
+        padding: 15px;
+      }
+
+      #av-orbit {
+        min-height: 350px;
+      }
+
+      .subtitle {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="tag">Space Exploration</div>
+
+    <h1>Ananya Bharat Chougule</h1>
+
+    <p class="subtitle">
+      Explore the orbit and track the International Space Station
+      as it travels around our planet.
+    </p>
+
+    <div class="orbit-card">
+
+      <div class="orbit-header">
+        <h2>International Space Station</h2>
+        <div class="live-badge">● ORBIT VIEW</div>
+      </div>
+
+      <div id="av-orbit">
+        <script>
+          var avOrbitProperties = {
+            size: 'medium',
+            lang: 'en'
+          };
+        </script>
+        <script src="https://astroviewer.net/widgets/widgets/orbit.js"></script>
+      </div>
+
+    </div>
+
+    <p class="footer">
+      Powered by <span>AstroViewer</span> · Earth orbit visualization
+    </p>
+
+  </div>
+</body>
+</html>
